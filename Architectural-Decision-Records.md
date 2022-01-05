@@ -4,7 +4,7 @@ An Architectural Decision (AD) is a software design choice that addresses a func
 
 # Pyspark
 
-### Date: 05/01/2022
+Date: 05/01/2022
 
 ## Status
 
