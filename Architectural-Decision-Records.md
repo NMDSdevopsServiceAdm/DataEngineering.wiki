@@ -2,25 +2,25 @@ An Architectural Decision (AD) is a software design choice that addresses a func
 
 
 
-# Pyspark
+<details>
+  <summary>Pyspark - 05/01/2022</summary>
+  
+  # Pyspark
+  Date: 05/01/2022
 
-Date: 05/01/2022
+  ## Status
+  What is the status, such as proposed, accepted, rejected, deprecated, superseded, etc.?
 
-## Status
+  ## Context
+  What is the issue that we're seeing that is motivating this decision or change?
 
-What is the status, such as proposed, accepted, rejected, deprecated, superseded, etc.?
+  ## Decision
+  What is the change that we're proposing and/or doing?
 
-## Context
+  ## Consequences
+  What becomes easier or more difficult to do because of this change?
 
-What is the issue that we're seeing that is motivating this decision or change?
-
-## Decision
-
-What is the change that we're proposing and/or doing?
-
-## Consequences
-
-What becomes easier or more difficult to do because of this change?
+</details>
 
 
 
