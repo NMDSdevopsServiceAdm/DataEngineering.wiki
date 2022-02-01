@@ -9,3 +9,14 @@ You can use the AWS Glue console to discover data, transform it, and make it ava
 
 AWS Glue url: https://eu-west-2.console.aws.amazon.com/glue/
 
+
+# DataEngineering Jobs
+
+Job | Description | Inputs | Outputs
+--- | --- | --- | ---
+bulk_cqc_locations_download_job | Retrieves all locations from [CQC Locations API](https://anypoint.mulesoft.com/exchange/portals/care-quality-commission-5/4d36bd23-127d-4acf-8903-ba292ea615d4/cqc-syndication-1/minor/1.0/console/endpoint/%23218/). | None | Parquet formatted datafile stored in the [sfc-data-engineering bucket](https://s3.console.aws.amazon.com/s3/buckets/sfc-data-engineering?region=eu-west-2&prefix=domain%3DCQC/&showversions=false).
+bulk_cqc_providers_download_job | Retrieves all providers from [CQC Providers API](https://anypoint.mulesoft.com/exchange/portals/care-quality-commission-5/4d36bd23-127d-4acf-8903-ba292ea615d4/cqc-syndication-1/minor/1.0/console/endpoint/%231085/). | None | Parquet formatted datafile stored in the [sfc-data-engineering bucket](https://s3.console.aws.amazon.com/s3/buckets/sfc-data-engineering?region=eu-west-2&prefix=domain%3DCQC/&showversions=false).
+
+
+
+
