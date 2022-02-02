@@ -18,6 +18,6 @@ bulk_cqc_locations_download_job | Retrieves all locations from [CQC Locations AP
 bulk_cqc_providers_download_job | Retrieves all providers from [CQC Providers API](https://anypoint.mulesoft.com/exchange/portals/care-quality-commission-5/4d36bd23-127d-4acf-8903-ba292ea615d4/cqc-syndication-1/minor/1.0/console/endpoint/%231085/). | None | Parquet formatted datafile stored in the [sfc-data-engineering bucket](https://s3.console.aws.amazon.com/s3/buckets/sfc-data-engineering?region=eu-west-2&prefix=domain%3DCQC/&showversions=false).
 csv_to_parquet_job | Converts a source CSV formatted file or directory of files and writes them out as parquet to the provided destination | --destination: Output directory for parquet. <br> --source: Source directory for reading csv. <br> --delimiter: Delimiter used in source csv.  | Parquet formatted dataset written to destination directory.
 prepare_locations_job | Cleans and prepares CQC & ASCWDS Locations for later jobs | --destination: Output directory. <br> --workplace_source: ASCWDS source directory. <br> --cqc_provider_source: CQC Provider source directory <br> --cqc_location_source: CQC Location source directory  | Cleaned and prepared parquet dataset containing a subset of columns from CQC and ASCWDS.
-
+ingest_ascwds_dataset_job | Ingests and formats ASCWDS dataset from CSV to Parquet & formats datefields properly. | --destination: Output directory for parquet. <br> --source: Source directory for reading ASCWDS dataset. <br> --delimiter: Delimiter used in source ASCWDS csv.  | Parquet formatted ASCWDS dataset
 
 
