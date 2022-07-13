@@ -72,7 +72,36 @@ An Architectural Decision (AD) is a software design choice that addresses a func
 </details>
 
 
+<details>
+<summary>Partitioning data outputs - 13/07/2022</summary>
 
+# Partitioning data outputs
+
+Date: 13/07/2022
+
+## Status
+
+Accepted
+
+## Context
+
+We are taking an approach where we append new data created instead of overwriting data, meaning we have an ever-increasing dataset. As the data in the platform grows, accessing this data will become slower, which in turn will cause higher costs when running jobs against the datasets.
+
+## Decision
+
+Based on how we use the data, we have 3 different partitions to juggle data needed for the job to run and not preprocess data where possible.
+
+- Our datasets from other domains (eg. ASCWDS, CQC) are already partitioned by year, month, day and import_date. So we’re leaving this structure as is. The file structure looks like `year=2022/month=03/day=01/import_date=20220301/part-01-56787.parquet`.
+- Jobs that run processing on these datasets (cleaning,  joining etc) will be partitioned by snapshot_year, snapshot_month and snapshot_day. The snapshot date is linked to the import_dates of the incoming data. For a given snapshot, a datasets corresponding import_date is the closest date either on or before the snapshot date. Jobs that output data partitioned by snapshot_date should only process snapshots since their last run to avoid duplicating data and cut down on the costs of running the jobs by only processing new data. The file structure looks like `snapshot_year=2022/snapshot_month=03/snapshot_day=01/part-01-56787.parquet`.
+- Jobs that depend on all snapshots of data (e.g. to make predictions) will be partitioned by a run date. These will run across all the data every time they run as newer data could affect predictions made for older data. When querying or using this data as a source you should always use the data from the most recent run date as each run date will contain a full dataset containing all snapshots. The file structure looks like  `run_year=2022/run_month=03/run_day=01/part-01-56787.parquet`
+
+## Consequences
+
+- Having 3 different partition keys that mean different things is a little confusing to people joining the project.
+- When reading in data partitioned by run date, we will need to filter the data to get the most recent dataset.
+- For those jobs storing snapshots of data, we can quickly process only the new snapshots since the last run, based in the source datasets.
+
+</details>
 
 
 
