@@ -52,7 +52,7 @@ An Architectural Decision (AD) is a software design choice that addresses a func
   <summary>PIR Data Source to Use - 24/06/2022</summary>
   
   # PIR Data Source to Use
-  Date: 24/06/2022
+  Date: 24/06/2022 (Updated: 13/07/2022)
 
   ## Status
   Accepted
@@ -64,6 +64,8 @@ An Architectural Decision (AD) is a software design choice that addresses a func
   pir-employees dataset includes number of employees which is a good estimate for number of jobs.
   pir dataset includes service users which is less useful than number employees when estimating number of jobs.
   Use pir-employees dataset in all instances.  
+  
+  Update: The dataset is to be renamed to pir instead of pir_employees as we won’t be using the original pir dataset.
 
   ## Consequences
   A much more accurate representation on the number of jobs in the sector.
