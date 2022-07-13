@@ -51,7 +51,7 @@ An Architectural Decision (AD) is a software design choice that addresses a func
 <details>
   <summary>PIR Data Source to Use - 24/06/2022</summary>
   
-  # Modelling at worker level
+  # PIR Data Source to Use
   Date: 24/06/2022
 
   ## Status
