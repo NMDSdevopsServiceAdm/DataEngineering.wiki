@@ -105,7 +105,33 @@ Based on how we use the data, we have 3 different partitions to juggle data need
 
 </details>
 
+<details>
+<summary> Aggreagting exploded columns - 25/07/2022</summary>
 
+# Aggreagting exploded columns to produce human-readable data
+
+Date: 25/07/2022
+
+## Status
+
+Accepted
+
+## Context
+
+Currently, the SfC data analysis team is receiving the data in an exploded format - single categorical columns expanded into multiple columns represented by dummy variables (1/0).
+For example, we could have a row of data with the values `staff1 | yes | no | yes` which indicates that the person this row relates to (staff 1) has attended courses 1 and 3.
+
+However, this format is not easily readable by humans (but is optimal for machines) as it results in a very large number of columns that on a row-by-row basis mostly don't hold any information.
+
+## Decision
+To make it easier to explore the data, and make sure that any prep is performed appropriately, we convert these multiple columns into a single column, which is simpler to view and comprehend.
+By reformatting this data in a meaningful way, regrouping columns and replacing dummy variables with meaningful values, SfC staff will be able to query the database and return human-readable results that are far more conducive to quick-fire reporting. 
+
+For the previous example, the data would look like `staff1 | [course1, course3]`.
+
+When the data is needed to build features for models (either training models or running models on the full dataset), it needs to be converted back into the original format - re-expanding the columns. This is relatively straightforward and made quicker by the engineer/scientist having a clear understanding of what the data represents. 
+
+</details>
 
 [1]: https://adr.github.io/
 
