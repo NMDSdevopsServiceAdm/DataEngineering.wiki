@@ -119,6 +119,7 @@ Accepted
 ## Context
 
 Currently, the SfC data analysis team is receiving the data in an exploded format - single categorical columns expanded into multiple columns represented by dummy variables (1/0).
+
 For example, we could have a row of data with the values `staff1 | yes | no | yes` which indicates that the person this row relates to (staff 1) has attended courses 1 and 3.
 
 However, this format is not easily readable by humans (but is optimal for machines) as it results in a very large number of columns that on a row-by-row basis mostly don't hold any information.
