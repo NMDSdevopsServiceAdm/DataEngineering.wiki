@@ -106,7 +106,7 @@ Based on how we use the data, we have 3 different partitions to juggle data need
 </details>
 
 <details>
-<summary> Aggreagting exploded columns - 25/07/2022</summary>
+<summary>Aggreagting exploded columns - 25/07/2022</summary>
 
 # Aggreagting exploded columns to produce human-readable data
 
