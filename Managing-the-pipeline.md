@@ -29,16 +29,39 @@ If adding a new rule to trigger a step function, you can re-use the IAM role cre
 - [_Terraform documentation to setup an eventbridge target_](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_target)
 
 
-## Error Notifications on pipeline failure
+### How to subscribe to error notification
 
-- Overview of Architecture
-- How to subscribe to notifications
+The [`main-DataEngineeringPipeline`](https://eu-west-2.console.aws.amazon.com/states/home?region=eu-west-2#/statemachines/view/arn:aws:states:eu-west-2:344210435447:stateMachine:main-DataEngineeringPipeline) step function will send out a notification if any of the steps fail.
 
-## Handling changes to schema
+To subscribe an email address to receive these notifications head over to [the `main-pipeline-failures` topic](https://eu-west-2.console.aws.amazon.com/sns/v3/home?region=eu-west-2#/topic/arn:aws:sns:eu-west-2:344210435447:main-pipeline-failures) in AWS simple notification service, then click "Create Subscription".
+Select Email as the protocol then enter the email address you wish to receive these notifications under Endpoint.
+You will then receive an email from AWS asking you to confirm the subscription, you won't receive any notifications until you do this.
 
-- for incoming data - if fields are added that we don't care about this doesn't matter. If we want to select the fields then will need to add a new version and fill the old versions with dummy fields. If removing a field that we select need to fill in the newer versions with dummy fields. If data type changes, need to cast either old or new versions. Link to where we are doing this in prepare workers
 
-- For data we produce - While we are still actively developing and regularly changing our output schemas, would keep the same version of data. Once it is more static and other things possibly depend on the data then we can start verisoning and handling the different versions in a similar way as before.
+## Handling schema changes
+
+### If a schema outside of the SfC data engineering domain changes
+
+__If extra columns are added__ and we want to use them in downstream jobs then we need to store the data as a new version in S3, for example, we have two versions in S3 for the [worker dataset](https://s3.console.aws.amazon.com/s3/buckets/sfc-main-datasets?region=eu-west-2&prefix=domain%3DASCWDS/dataset%3Dworker/&showversions=false).
+
+In the downstream jobs, we can read the data into separate data frames and add dummy columns to the versions of data before the field was added. An example of this can be seen in the [prepare workers glue job](https://github.com/NMDSdevopsServiceAdm/DataEngineering/blob/26db02cdd2a453196db7e4ede88d60059563dc52/jobs/prepare_workers.py#L104).
+Here we use the schema of the newer version of data to identify missing columns, add them to the old version with all null values then union both datasets together.
+
+You can follow a similar process for other schema changes as well:
+
+__If a column that is used in a downstream job is removed__, you can either remove the dependency on that column or fill in the newer versions with dummy fields.
+
+__If a column's data type changes__ you can cast the values in either the old or new versions to match.
+
+
+### If we want to change the output schema for one of our jobs
+
+While we are still actively developing and regularly changing our output schemas, it's easier to keep the version of the data the same.
+When the change has been merged into main, any datasets that are affected by the schema changes would need to be deleted from S3 and then the full pipeline would need to be run to regenerate all the data.
+Glue jobs should always be written in a way that they can regenerate a full dataset depending on what has already been processed.
+
+Once the schema is more static and other people or applications depend on the data that is produced then versioning should be used when changing the schema of the output data.
+Depending on how and where the data is being used, a similar method to what is outlined above could be used.
 
 ## Adding Data quality tests into the pipeline
 
