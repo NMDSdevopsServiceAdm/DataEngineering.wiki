@@ -1,5 +1,3 @@
-# Managing the pipeline
-
 ## Step functions
  
 - What are they
