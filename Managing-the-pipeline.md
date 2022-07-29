@@ -62,9 +62,3 @@ Glue jobs should always be written in a way that they can regenerate a full data
 
 Once the schema is more static and other people or applications depend on the data that is produced then versioning should be used when changing the schema of the output data.
 Depending on how and where the data is being used, a similar method to what is outlined above could be used.
-
-## Adding Data quality tests into the pipeline
-
-- Where these would live in the pipeline and how they would fail it
-- How to use PyDeequ, link to documentation & example
-- How these could be use to create an E2E integration test.
