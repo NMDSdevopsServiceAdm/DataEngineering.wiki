@@ -129,6 +129,15 @@ if has_error.count() > 0:
 anomalyVerificationSuite.saveOrAppendResult(resultKey).run()
 ```
 
+## A bug in PyDeequ
+There is a [defect with PyDeequ](https://github.com/awslabs/python-deequ/issues/7) which causes the Glue Spark session to hang if any exception is thrown during the code. While this issue still exists, you need to wrap your data quality code in a "try/finally" block like the following example.
+```python
+try:
+  ...
+finally:
+    spark_session.sparkContext._gateway.close()
+    spark_session.stop()
+```
 
 ## Setting up PyDeequ in the pipeline
 
