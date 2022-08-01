@@ -6,6 +6,8 @@
 
 -- [_PyDeequ Github_](https://github.com/awslabs/python-deequ)
 
+-- [_An example glue job running some of the checks on the ASC WDS workplace dataset_](https://eu-west-2.console.aws.amazon.com/gluestudio/home?region=eu-west-2#/editor/job/main-collect_dq_metrics_on_workplaces_job_job/runs)
+
 ### Storing metrics
 PyDeequ will write metrics to a JSON file in S3 for each dataset. 
 It then uses this in the future to do anomaly checks on incoming data. 
